@@ -1,74 +1,42 @@
-document.getElementById('login-form').addEventListener('submit', function(event) {
-    event.preventDefault();
-  
-    var email = document.getElementById('email').value;
-    var password = document.getElementById('password').value;
-  
-    if (email === "" || password === "") {
-      document.getElementById('login-error-msg').innerText = "Please enter both email and password";
-    } else {
-      if (email === "example@gmail.com" && password === "password") {
-        alert("Login successful!");
-      } else {
-        document.getElementById('login-error-msg').innerText = "Invalid email or password";
-      }
-    }
-  });
+// Arsip latihan layout. Autentikasi sengaja dinonaktifkan.
+// Script ini tidak menyimpan, membandingkan, atau mengirim kredensial.
 
-document.getElementById('login-fb-btn').addEventListener('click', function(event) {
-    event.preventDefault();
-    alert('Adding this feature soon!');
-  });
-  
-  
-
-var users = [];
-
-document.getElementById('signup-form').addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  var name = document.getElementById('new-name').value;
-  var email = document.getElementById('new-email').value;
-  var password = document.getElementById('new-password').value;
-
-  if (name === "" || email === "" || password === "") {
-    document.getElementById('signup-error-msg').innerText = "Please fill in all fields";
-  } else {
-    alert("Account created successfully!");
-    users.push({name: name, email: email, password: password});
-
-    document.querySelector('.login-container').style.display = 'block';
-    document.querySelector('.signup-container').style.display = 'none';
+function nonaktifkanForm(formId, pesanId) {
+  var form = document.getElementById(formId);
+  if (!form) {
+    return;
   }
-});
-
-document.getElementById('login-form').addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  var email = document.getElementById('email').value;
-  var password = document.getElementById('password').value;
-
-  if (email === "" || password === "") {
-    document.getElementById('login-error-msg').innerText = "Please enter both email and password";
-  } else {
-    var user = users.find(function(u) {
-      return u.email === email && u.password === password;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    form.querySelectorAll('input[type="password"]').forEach(function (input) {
+      input.value = '';
     });
-
-    if (user) {
-      alert("Login successful!");
-      window.open("facebook.html", "_blank");
-
-    } else {
-      document.getElementById('login-error-msg').innerText = "Invalid email or password";
+    var pesan = document.getElementById(pesanId);
+    if (pesan) {
+      pesan.innerText = 'Form latihan ini nonaktif. Jangan masukkan email atau kata sandi asli.';
     }
-  }
-});
+  });
+}
 
-document.getElementById('signup-link').addEventListener('click', function(event) {
-  event.preventDefault();
-  document.querySelector('.login-container').style.display = 'none';
-  document.querySelector('.signup-container').style.display = 'block';
-});
+nonaktifkanForm('login-form', 'login-error-msg');
+nonaktifkanForm('signup-form', 'signup-error-msg');
 
-  
+var tombolContoh = document.getElementById('login-fb-btn');
+if (tombolContoh) {
+  tombolContoh.addEventListener('click', function (event) {
+    event.preventDefault();
+    var pesan = document.getElementById('login-error-msg');
+    if (pesan) {
+      pesan.innerText = 'Tombol contoh ini nonaktif dan tidak terhubung ke layanan apa pun.';
+    }
+  });
+}
+
+var tautanSignup = document.getElementById('signup-link');
+if (tautanSignup) {
+  tautanSignup.addEventListener('click', function (event) {
+    event.preventDefault();
+    document.querySelector('.login-container').style.display = 'none';
+    document.querySelector('.signup-container').style.display = 'block';
+  });
+}

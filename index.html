@@ -1,46 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Facebook Login</title>
+  <title>Latihan Layout Form, Arsip SMK</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="login-container">
-    <h1 class="logo">Facebook</h1>
-    <form id="login-form">
+    <h1 class="logo">Latihan Layout</h1>
+    <p class="error-msg">Arsip latihan masa SMK. Bukan halaman login resmi. Form dinonaktifkan, jangan masukkan email atau kata sandi asli.</p>
+    <form id="login-form" autocomplete="off">
       <div class="form-group">
-        <input type="email" id="email" name="email" placeholder="Email" required>
+        <input type="email" id="email" name="email" placeholder="Email contoh" autocomplete="off" disabled>
       </div>
       <div class="form-group">
-        <input type="password" id="password" name="password" placeholder="Password" required>
+        <input type="password" id="password" name="password" placeholder="Kata sandi contoh" autocomplete="off" disabled>
       </div>
-      <button type="submit">Log In</button>
+      <button type="submit" disabled>Masuk (nonaktif)</button>
       <p class="error-msg" id="login-error-msg"></p>
     </form>
     <div class="separator">
-      <span class="or">or</span>
+      <span class="or">atau</span>
     </div>
-    <button class="btn-fb"id="login-fb-btn">Log in with Facebook</button>
+    <button class="btn-fb" id="login-fb-btn" type="button">Tombol contoh (nonaktif)</button>
     <div class="signup-link">
-      <a href="#" id="signup-link">Create New Account</a>
+      <a href="#" id="signup-link">Lihat form pendaftaran latihan</a>
     </div>
   </div>
 
   <div class="signup-container" style="display: none;">
-    <h1 class="logo">Create a New Account</h1>
-    <form id="signup-form">
+    <h1 class="logo">Latihan Form Pendaftaran</h1>
+    <p class="error-msg">Form dinonaktifkan dan tidak menyimpan data apa pun.</p>
+    <form id="signup-form" autocomplete="off">
       <div class="form-group">
-        <input type="text" id="new-name" name="name" placeholder="Your Name" required>
+        <input type="text" id="new-name" name="name" placeholder="Nama contoh" autocomplete="off" disabled>
       </div>
       <div class="form-group">
-        <input type="email" id="new-email" name="email" placeholder="Email" required>
+        <input type="email" id="new-email" name="email" placeholder="Email contoh" autocomplete="off" disabled>
       </div>
       <div class="form-group">
-        <input type="password" id="new-password" name="password" placeholder="Password" required>
+        <input type="password" id="new-password" name="password" placeholder="Kata sandi contoh" autocomplete="off" disabled>
       </div>
-      <button type="submit" >Sign Up</button>
+      <button type="submit" disabled>Daftar (nonaktif)</button>
       <p class="error-msg" id="signup-error-msg"></p>
     </form>
   </div>

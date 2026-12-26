@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-label="Banner Latihan Layout">
+  <rect width="1600" height="640" fill="#1c1c1e"/>
+  <circle cx="1150" cy="200" r="18" fill="#f2c14e"/><circle cx="1300" cy="330" r="18" fill="#9a9aa0"/><circle cx="1430" cy="200" r="18" fill="#f2c14e"/><path d="M1150 200 L1300 330 L1430 200" fill="none" stroke="#f2c14e" stroke-width="8" opacity="0.7"/>
+  <text x="110" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" fill="#f8fafc">Latihan Layout</text>
+  <text x="114" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#f2c14e">Arsip SMK, bukan halaman login resmi</text>
+</svg>
